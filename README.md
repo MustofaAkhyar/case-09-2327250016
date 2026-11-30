@@ -188,7 +188,7 @@ Simpan gambar di folder `docs/screenshots/`, lalu sesuaikan nama file di bawah.
 | Halaman | Gambar |
 |---|---|
 | Login | ![Register](screenshots/login.png) |
-| Register | ![Register](screenshots/Register.png) |
+| Register | ![Register](screenshots/register.png) |
 | Dashboard Karyawan| ![Dashboard Karyawan](screenshots/dashboard-karyawan.png) |
 | Form Pengajuan Cuti | ![Pengajuan Cuti](screenshots/pengajuan-cuti.png) |
 | Riwayat Pengajuan Cuti | ![Riwayat Pengajuan Cuti](screenshots/riwayat-pengajuan-cuti.png) |
