@@ -1,0 +1,78 @@
+<?php
+
+return [
+
+    'accepted' => ':attribute harus diterima.',
+    'after' => ':attribute harus berupa tanggal setelah :date.',
+    'after_or_equal' => ':attribute harus berupa tanggal yang sama dengan atau setelah :date.',
+    'array' => ':attribute harus berupa array.',
+    'before' => ':attribute harus berupa tanggal sebelum :date.',
+    'before_or_equal' => ':attribute harus berupa tanggal yang sama dengan atau sebelum :date.',
+    'between' => [
+        'array' => ':attribute harus memiliki antara :min sampai :max item.',
+        'file' => ':attribute harus berukuran antara :min sampai :max kilobyte.',
+        'numeric' => ':attribute harus bernilai antara :min sampai :max.',
+        'string' => ':attribute harus terdiri dari :min sampai :max karakter.',
+    ],
+    'boolean' => ':attribute harus bernilai benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'date' => ':attribute bukan tanggal yang valid.',
+    'date_format' => ':attribute tidak cocok dengan format :format.',
+    'email' => 'Format :attribute tidak valid.',
+    'exists' => ':attribute yang dipilih tidak valid.',
+    'file' => ':attribute harus berupa berkas.',
+    'image' => ':attribute harus berupa gambar.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'max' => [
+        'array' => ':attribute tidak boleh memiliki lebih dari :max item.',
+        'file' => ':attribute tidak boleh lebih besar dari :max kilobyte.',
+        'numeric' => ':attribute tidak boleh lebih besar dari :max.',
+        'string' => ':attribute tidak boleh lebih dari :max karakter.',
+    ],
+    'mimes' => ':attribute harus berupa berkas bertipe: :values.',
+    'mimetypes' => ':attribute harus berupa berkas bertipe: :values.',
+    'min' => [
+        'array' => ':attribute harus memiliki minimal :min item.',
+        'file' => ':attribute harus berukuran minimal :min kilobyte.',
+        'numeric' => ':attribute harus bernilai minimal :min.',
+        'string' => ':attribute harus terdiri dari minimal :min karakter.',
+    ],
+    'not_in' => ':attribute yang dipilih tidak valid.',
+    'numeric' => ':attribute harus berupa angka.',
+    'password' => [
+        'letters' => ':attribute harus mengandung setidaknya satu huruf.',
+        'mixed' => ':attribute harus mengandung setidaknya satu huruf besar dan satu huruf kecil.',
+        'numbers' => ':attribute harus mengandung setidaknya satu angka.',
+        'symbols' => ':attribute harus mengandung setidaknya satu simbol.',
+        'uncompromised' => ':attribute yang diberikan pernah bocor di internet. Silakan pilih :attribute yang lain.',
+    ],
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah terdaftar.',
+    'uploaded' => ':attribute gagal diunggah.',
+    'url' => 'Format :attribute tidak valid.',
+
+    'custom' => [],
+
+    // Nama kolom yang tampil di pesan error
+    'attributes' => [
+        'name' => 'Nama',
+        'email' => 'Email',
+        'password' => 'Password',
+        'password_confirmation' => 'Konfirmasi password',
+        'title' => 'Judul',
+        'content' => 'Isi pengumuman',
+        'image' => 'Gambar',
+        'video_url' => 'Tautan video',
+        'status' => 'Status',
+        'published_at' => 'Tanggal publikasi',
+        'registration_note' => 'Alasan penolakan',
+        'leave_type' => 'Jenis cuti',
+        'start_date' => 'Tanggal mulai',
+        'end_date' => 'Tanggal selesai',
+        'reason' => 'Alasan cuti',
+        'admin_note' => 'Catatan admin',
+    ],
+
+];

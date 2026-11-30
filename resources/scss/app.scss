@@ -1,0 +1,348 @@
+// Bootstrap 5 dan Bootstrap Icons
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// ============================================================
+// Variabel tema
+// ============================================================
+:root {
+    --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    --gradient-secondary: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+    --gradient-teal: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+}
+
+$sidebar-width: 270px;
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #1f2937;
+}
+
+// ============================================================
+// Utilitas gradasi
+// ============================================================
+.bg-gradient-primary {
+    background: var(--gradient-primary);
+}
+
+.bg-gradient-secondary {
+    background: var(--gradient-secondary);
+}
+
+.bg-gradient-teal {
+    background: var(--gradient-teal);
+}
+
+.btn-gradient {
+    background: var(--gradient-primary);
+    border: 0;
+    color: #fff;
+    font-weight: 600;
+    transition: opacity 0.2s, transform 0.2s;
+
+    &:hover,
+    &:focus {
+        color: #fff;
+        opacity: 0.92;
+        transform: translateY(-1px);
+    }
+}
+
+// ============================================================
+// Komponen umum
+// ============================================================
+.card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(30, 58, 138, 0.08);
+}
+
+.alert {
+    border: 0;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.form-control,
+.input-group-text {
+    border-radius: 0.65rem;
+}
+
+.input-group > .form-control {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.input-group > .input-group-text:first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group > .btn:last-child {
+    border-top-right-radius: 0.65rem;
+    border-bottom-right-radius: 0.65rem;
+}
+
+.form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+}
+
+.btn {
+    border-radius: 0.65rem;
+}
+
+// Kartu statistik (dipakai di dashboard)
+.stat-card {
+    color: #fff;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.15);
+
+    .stat-label {
+        font-size: 0.85rem;
+        opacity: 0.9;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .stat-icon {
+        font-size: 2.2rem;
+        opacity: 0.35;
+    }
+}
+
+// ============================================================
+// Halaman autentikasi (login dan registrasi)
+// ============================================================
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+}
+
+.auth-hero {
+    flex: 1 1 50%;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding: 4rem;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    &::before {
+        width: 420px;
+        height: 420px;
+        top: -140px;
+        right: -120px;
+    }
+
+    &::after {
+        width: 300px;
+        height: 300px;
+        bottom: -100px;
+        left: -80px;
+    }
+
+    .auth-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 460px;
+    }
+
+    .hero-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        margin-top: 1.25rem;
+
+        .hero-feature-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 0.8rem;
+            background: rgba(255, 255, 255, 0.18);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+    }
+}
+
+.auth-form-panel {
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+    background: #fff;
+}
+
+.auth-form-inner {
+    width: 100%;
+    max-width: 440px;
+}
+
+// ============================================================
+// Layout aplikasi (sidebar dan topbar)
+// ============================================================
+.sidebar {
+    --bs-offcanvas-width: #{$sidebar-width};
+    --bs-offcanvas-bg: transparent;
+    --bs-offcanvas-border-width: 0;
+    --bs-offcanvas-color: #fff;
+}
+
+.sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: var(--gradient-primary);
+    color: #fff;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+    a {
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 0.8rem;
+        background: rgba(255, 255, 255, 0.18);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+}
+
+.sidebar-section {
+    padding: 1.1rem 1.25rem 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.sidebar-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+
+    .nav-item-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.7rem 0.9rem;
+        margin-bottom: 0.25rem;
+        border-radius: 0.75rem;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        &.active {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        i {
+            font-size: 1.1rem;
+        }
+    }
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 1rem 1.25rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.65);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1.25rem;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(30, 58, 138, 0.06);
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--gradient-secondary);
+    color: #fff;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-hero {
+    background: var(--gradient-primary);
+    color: #fff;
+    border-radius: 1rem;
+    padding: 1.75rem;
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.15);
+}
+
+// Sidebar tetap di kiri pada layar besar; pada layar kecil menjadi offcanvas
+@include media-breakpoint-up(lg) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: $sidebar-width;
+        z-index: 1030;
+    }
+
+    .main-content {
+        margin-left: $sidebar-width;
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .auth-form-panel {
+        min-height: 100vh;
+    }
+}

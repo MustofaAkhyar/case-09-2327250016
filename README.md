@@ -1,4 +1,4 @@
-# [Judul Aplikasi]: Case [NN] [Nama Case]
+# [Judul Aplikasi]: Case [09] [Pengajuan Cuti Karyawan]
 
 > Asesmen Kompetensi Pengembang Web (Web Developer) | LSP UMDP | Batch 8
 > Asesor: Ahmad Farisi, M.Kom.
@@ -7,9 +7,9 @@
 
 | | |
 |---|---|
-| Nama | [Nama lengkap] |
-| NPM | [NPM] |
-| Case | [NN]: [Nama case] |
+| Nama | [Mustofa Akhyar] |
+| NPM | [2327250016] |
+| Case | [09]: [Pengajuan Cuti Karyawan] |
 
 ## Deskripsi Aplikasi
 
