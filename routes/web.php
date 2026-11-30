@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\LeaveRequestController as AdminLeaveRequestController;
 use App\Http\Controllers\Admin\RegistrationController as AdminRegistrationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardRedirectController;
 use App\Http\Controllers\Employee\AnnouncementController as EmployeeAnnouncementController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
+use App\Http\Controllers\Employee\LeaveRequestController as EmployeeLeaveRequestController;
 use App\Http\Controllers\Employee\RegistrationStatusController;
 use Illuminate\Support\Facades\Route;
 
@@ -52,6 +54,16 @@ Route::middleware('auth')->group(function () {
                     ->name('announcements.index');
                 Route::get('/pengumuman/{announcement}', [EmployeeAnnouncementController::class, 'show'])
                     ->name('announcements.show');
+
+                // Pengajuan cuti (route "buat" harus sebelum route {leaveRequest})
+                Route::get('/pengajuan-cuti', [EmployeeLeaveRequestController::class, 'index'])
+                    ->name('leave-requests.index');
+                Route::get('/pengajuan-cuti/buat', [EmployeeLeaveRequestController::class, 'create'])
+                    ->name('leave-requests.create');
+                Route::post('/pengajuan-cuti', [EmployeeLeaveRequestController::class, 'store'])
+                    ->name('leave-requests.store');
+                Route::get('/pengajuan-cuti/{leaveRequest}', [EmployeeLeaveRequestController::class, 'show'])
+                    ->name('leave-requests.show');
             });
         });
 
@@ -72,6 +84,16 @@ Route::middleware('auth')->group(function () {
                 ->name('registrations.approve');
             Route::post('/pendaftaran/{user}/tolak', [AdminRegistrationController::class, 'reject'])
                 ->name('registrations.reject');
+
+            // Verifikasi pengajuan cuti karyawan
+            Route::get('/pengajuan-cuti', [AdminLeaveRequestController::class, 'index'])
+                ->name('leave-requests.index');
+            Route::get('/pengajuan-cuti/{leaveRequest}', [AdminLeaveRequestController::class, 'show'])
+                ->name('leave-requests.show');
+            Route::post('/pengajuan-cuti/{leaveRequest}/setujui', [AdminLeaveRequestController::class, 'approve'])
+                ->name('leave-requests.approve');
+            Route::post('/pengajuan-cuti/{leaveRequest}/tolak', [AdminLeaveRequestController::class, 'reject'])
+                ->name('leave-requests.reject');
 
             // Pengelolaan pengumuman (CRUD)
             Route::resource('pengumuman', AdminAnnouncementController::class)

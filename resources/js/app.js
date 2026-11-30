@@ -1,4 +1,13 @@
 import * as bootstrap from 'bootstrap';
+import './confirm-dialog';
 
-// Agar Bootstrap bisa dipakai dari file Blade bila diperlukan
 window.bootstrap = bootstrap;
+
+// Alert dengan kelas .alert-auto-dismiss tertutup otomatis setelah 6 detik
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.alert-auto-dismiss').forEach((el) => {
+        setTimeout(() => {
+            bootstrap.Alert.getOrCreateInstance(el).close();
+        }, 6000);
+    });
+});

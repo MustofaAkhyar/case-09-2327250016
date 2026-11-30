@@ -1,0 +1,120 @@
+/* =========================================================
+   Dialog konfirmasi bertema (pengganti window.confirm)
+   ========================================================= */
+
+.confirm-modal {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    --confirm-gradient: var(--gradient-primary, linear-gradient(135deg, #2563eb 0%, #4f46e5 100%));
+    --confirm-shadow: rgba(37, 99, 235, 0.55);
+}
+
+.confirm-modal[data-variant="danger"] {
+    --confirm-gradient: linear-gradient(135deg, #be123c 0%, #f43f5e 100%);
+    --confirm-shadow: rgba(225, 29, 72, 0.55);
+}
+
+.confirm-modal[data-variant="success"] {
+    --confirm-gradient: var(--gradient-teal, linear-gradient(135deg, #0f766e 0%, #14b8a6 100%));
+    --confirm-shadow: rgba(13, 148, 136, 0.55);
+}
+
+.confirm-modal[data-variant="primary"] {
+    --confirm-gradient: var(--gradient-primary, linear-gradient(135deg, #2563eb 0%, #4f46e5 100%));
+    --confirm-shadow: rgba(37, 99, 235, 0.55);
+}
+
+/* Lebar dialog */
+.confirm-modal .modal-dialog {
+    max-width: 420px;
+}
+
+/* Animasi muncul */
+.confirm-modal.fade .modal-dialog {
+    transform: scale(0.92) translateY(12px);
+    transition: transform 0.22s ease-out;
+}
+
+.confirm-modal.show .modal-dialog {
+    transform: none;
+}
+
+/* Kartu */
+.confirm-modal .modal-content {
+    position: relative;
+    border: 0;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 30px 70px -15px rgba(30, 27, 75, 0.45);
+}
+
+/* Garis gradasi di sisi atas */
+.confirm-modal .modal-content::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: var(--confirm-gradient);
+}
+
+/* Ikon bulat */
+.confirm-modal .confirm-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0.5rem auto 1.1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #fff;
+    background: var(--confirm-gradient);
+    box-shadow: 0 12px 28px -8px var(--confirm-shadow);
+}
+
+.confirm-modal .confirm-title {
+    font-weight: 700;
+    color: #1e1b4b;
+}
+
+.confirm-modal .confirm-message {
+    color: #64748b;
+    word-break: break-word;
+}
+
+/* Tombol */
+.confirm-modal .confirm-btn-ok,
+.confirm-modal .confirm-btn-cancel {
+    min-width: 130px;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+}
+
+.confirm-modal .confirm-btn-ok {
+    color: #fff;
+    border: 0;
+    background: var(--confirm-gradient);
+    box-shadow: 0 10px 22px -10px var(--confirm-shadow);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.confirm-modal .confirm-btn-ok:hover,
+.confirm-modal .confirm-btn-ok:focus {
+    color: #fff;
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.confirm-modal .confirm-btn-cancel {
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+}
+
+.confirm-modal .confirm-btn-cancel:hover,
+.confirm-modal .confirm-btn-cancel:focus {
+    color: #1e293b;
+    background: #e2e8f0;
+}

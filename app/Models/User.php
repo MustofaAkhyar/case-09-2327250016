@@ -59,6 +59,22 @@ class User extends Authenticatable
         return $this->hasMany(Announcement::class, 'created_by');
     }
 
+    /**
+     * Pengajuan cuti milik karyawan ini.
+     */
+    public function leaveRequests(): HasMany
+    {
+        return $this->hasMany(LeaveRequest::class);
+    }
+
+    /**
+     * Pengajuan cuti yang diverifikasi oleh admin ini.
+     */
+    public function reviewedLeaveRequests(): HasMany
+    {
+        return $this->hasMany(LeaveRequest::class, 'reviewed_by');
+    }
+
     // ---------- Helper peran dan status ----------
 
     public function isAdmin(): bool

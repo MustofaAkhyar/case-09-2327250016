@@ -19,6 +19,7 @@
                     $pendingRegistrations = \App\Models\User::employees()
                         ->where('registration_status', \App\Models\User::STATUS_PENDING)
                         ->count();
+                    $pendingLeaveRequests = \App\Models\LeaveRequest::pending()->count();
                 @endphp
 
                 <li>
@@ -39,6 +40,16 @@
                 </li>
 
                 <li>
+                    <a href="{{ route('admin.leave-requests.index') }}"
+                       class="nav-item-link {{ request()->routeIs('admin.leave-requests.*') ? 'active' : '' }}">
+                        <i class="bi bi-calendar2-check"></i> Verifikasi Cuti
+                        @if ($pendingLeaveRequests > 0)
+                            <span class="badge rounded-pill text-bg-warning ms-auto">{{ $pendingLeaveRequests }}</span>
+                        @endif
+                    </a>
+                </li>
+
+                <li>
                     <a href="{{ route('admin.announcements.index') }}"
                        class="nav-item-link {{ request()->routeIs('admin.announcements.*') ? 'active' : '' }}">
                         <i class="bi bi-megaphone"></i> Pengumuman
@@ -51,6 +62,20 @@
                     <a href="{{ route('employee.dashboard') }}"
                        class="nav-item-link {{ request()->routeIs('employee.dashboard') ? 'active' : '' }}">
                         <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('employee.leave-requests.create') }}"
+                       class="nav-item-link {{ request()->routeIs('employee.leave-requests.create') ? 'active' : '' }}">
+                        <i class="bi bi-calendar-plus"></i> Pengajuan Cuti
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('employee.leave-requests.index') }}"
+                       class="nav-item-link {{ request()->routeIs('employee.leave-requests.index', 'employee.leave-requests.show') ? 'active' : '' }}">
+                        <i class="bi bi-clock-history"></i> Riwayat Cuti
                     </a>
                 </li>
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Employee;
 
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
+use App\Models\LeaveRequest;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -19,14 +20,38 @@ class DashboardController extends Controller
             ->take(4)
             ->get();
 
-        $stats = [
-            'published_total' => Announcement::published()->count(),
-            'new_this_week' => Announcement::published()
-                ->where('published_at', '>=', now()->subDays(7))
-                ->count(),
-            'days_registered' => (int) floor(abs($user->created_at->diffInDays(now()))),
+        // Ringkasan pengajuan cuti milik karyawan yang sedang login
+        $leaveCounts = $user->leaveRequests()
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $leaveStats = [
+            'total' => (int) $leaveCounts->sum(),
+            'pending' => (int) ($leaveCounts['pending'] ?? 0),
+            'approved' => (int) ($leaveCounts['approved'] ?? 0),
+            'rejected' => (int) ($leaveCounts['rejected'] ?? 0),
         ];
 
-        return view('employee.dashboard', compact('user', 'announcements', 'stats'));
+        // 3 pengajuan terbaru
+        $recentLeaveRequests = $user->leaveRequests()
+            ->latest()
+            ->take(3)
+            ->get();
+
+        // Cuti disetujui terdekat yang belum berakhir
+        $upcomingLeave = $user->leaveRequests()
+            ->where('status', LeaveRequest::STATUS_APPROVED)
+            ->whereDate('end_date', '>=', today())
+            ->orderBy('start_date')
+            ->first();
+
+        return view('employee.dashboard', compact(
+            'user',
+            'announcements',
+            'leaveStats',
+            'recentLeaveRequests',
+            'upcomingLeave'
+        ));
     }
 }

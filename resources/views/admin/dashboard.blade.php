@@ -14,10 +14,13 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <h4 class="fw-bold mb-1">Halo, {{ auth()->user()->name }}!</h4>
-                <p class="mb-0 opacity-75">Ringkasan data karyawan dan pengumuman hari ini, {{ now()->translatedFormat('l, d F Y') }}.</p>
+                <p class="mb-0 opacity-75">Ringkasan data karyawan, pengajuan cuti, dan pengumuman hari ini, {{ now()->translatedFormat('l, d F Y') }}.</p>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('admin.registrations.index') }}" class="btn btn-light btn-sm fw-semibold">
+                <a href="{{ route('admin.leave-requests.index') }}" class="btn btn-light btn-sm fw-semibold">
+                    <i class="bi bi-calendar2-check me-1"></i> Verifikasi Cuti
+                </a>
+                <a href="{{ route('admin.registrations.index') }}" class="btn btn-outline-light btn-sm fw-semibold">
                     <i class="bi bi-person-check me-1"></i> Verifikasi Pendaftaran
                 </a>
                 <a href="{{ route('admin.announcements.create') }}" class="btn btn-outline-light btn-sm fw-semibold">
@@ -27,7 +30,58 @@
         </div>
     </div>
 
-    {{-- Kartu statistik --}}
+    {{-- Statistik pengajuan cuti --}}
+    <h6 class="fw-bold text-secondary mb-2">Pengajuan Cuti</h6>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <a href="{{ route('admin.leave-requests.index', ['status' => 'semua']) }}" class="text-decoration-none">
+                <div class="stat-card bg-gradient-primary d-flex justify-content-between align-items-center h-100">
+                    <div>
+                        <div class="stat-label">Total Pengajuan</div>
+                        <div class="stat-value">{{ $stats['leave_total'] }}</div>
+                    </div>
+                    <i class="bi bi-calendar-week stat-icon"></i>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-xl-3">
+            <a href="{{ route('admin.leave-requests.index', ['status' => 'pending']) }}" class="text-decoration-none">
+                <div class="stat-card bg-gradient-secondary d-flex justify-content-between align-items-center h-100">
+                    <div>
+                        <div class="stat-label">Pending</div>
+                        <div class="stat-value">{{ $stats['leave_pending'] }}</div>
+                    </div>
+                    <i class="bi bi-hourglass-split stat-icon"></i>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-xl-3">
+            <a href="{{ route('admin.leave-requests.index', ['status' => 'approved']) }}" class="text-decoration-none">
+                <div class="stat-card bg-gradient-teal d-flex justify-content-between align-items-center h-100">
+                    <div>
+                        <div class="stat-label">Approved</div>
+                        <div class="stat-value">{{ $stats['leave_approved'] }}</div>
+                    </div>
+                    <i class="bi bi-check-circle stat-icon"></i>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-xl-3">
+            <a href="{{ route('admin.leave-requests.index', ['status' => 'rejected']) }}" class="text-decoration-none">
+                <div class="stat-card d-flex justify-content-between align-items-center h-100"
+                     style="background: linear-gradient(135deg, #be123c 0%, #f43f5e 100%);">
+                    <div>
+                        <div class="stat-label">Rejected</div>
+                        <div class="stat-value">{{ $stats['leave_rejected'] }}</div>
+                    </div>
+                    <i class="bi bi-x-circle stat-icon"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    {{-- Statistik karyawan dan pengumuman --}}
+    <h6 class="fw-bold text-secondary mb-2">Karyawan dan Pengumuman</h6>
     <div class="row g-3 mb-4">
         <div class="col-6 col-xl-3">
             <div class="stat-card bg-gradient-primary d-flex justify-content-between align-items-center h-100">
@@ -51,10 +105,10 @@
             <a href="{{ route('admin.registrations.index', ['status' => 'pending']) }}" class="text-decoration-none">
                 <div class="stat-card bg-gradient-secondary d-flex justify-content-between align-items-center h-100">
                     <div>
-                        <div class="stat-label">Menunggu Verifikasi</div>
+                        <div class="stat-label">Pendaftar Menunggu</div>
                         <div class="stat-value">{{ $stats['employees_pending'] }}</div>
                     </div>
-                    <i class="bi bi-hourglass-split stat-icon"></i>
+                    <i class="bi bi-person-lines-fill stat-icon"></i>
                 </div>
             </a>
         </div>
@@ -78,6 +132,37 @@
 
         {{-- Kolom kiri --}}
         <div class="col-lg-7">
+
+            {{-- Pengajuan cuti menunggu --}}
+            <div class="card mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-calendar2-check me-2"></i>Pengajuan Cuti Menunggu Verifikasi</h6>
+                        <a href="{{ route('admin.leave-requests.index') }}" class="small fw-semibold text-decoration-none">Lihat semua</a>
+                    </div>
+
+                    @forelse ($pendingLeaveRequests as $item)
+                        <div class="d-flex align-items-center gap-3 py-2 {{ ! $loop->last ? 'border-bottom' : '' }}">
+                            <span class="avatar">{{ mb_strtoupper(mb_substr($item->user->name, 0, 1)) }}</span>
+                            <div class="flex-grow-1">
+                                <div class="fw-semibold">{{ $item->user->name }}</div>
+                                <small class="text-muted">
+                                    {{ $item->leave_type_label }} &middot;
+                                    {{ $item->start_date->translatedFormat('d M') }}
+                                    &ndash;
+                                    {{ $item->end_date->translatedFormat('d M Y') }}
+                                </small>
+                            </div>
+                            <a href="{{ route('admin.leave-requests.show', $item) }}" class="btn btn-sm btn-outline-primary">Tinjau</a>
+                        </div>
+                    @empty
+                        <div class="text-center text-muted py-4">
+                            <i class="bi bi-check2-circle fs-1 d-block mb-2"></i>
+                            Tidak ada pengajuan cuti yang menunggu.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
 
             {{-- Distribusi status akun --}}
             <div class="card mb-4">
