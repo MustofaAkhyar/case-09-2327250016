@@ -15,11 +15,11 @@
             <div class="auth-hero-content">
                 <div class="d-flex align-items-center gap-2 mb-4">
                     <i class="bi bi-calendar-check-fill fs-2"></i>
-                    <span class="fw-bold fs-5">Cuti Karyawan</span>
+                    <span class="fw-bold fs-5">Ajukan Cutimu</span>
                 </div>
                 <h1 class="fw-bold display-6">Kelola cuti lebih mudah, cepat, dan transparan.</h1>
                 <p class="mt-3 mb-4 opacity-75">
-                    Sistem Informasi Pengajuan Cuti Karyawan membantu karyawan dan bagian kepegawaian
+                    Ajukan Cutimu membantu karyawan dan bagian kepegawaian
                     mengelola permohonan cuti dalam satu aplikasi.
                 </p>
 

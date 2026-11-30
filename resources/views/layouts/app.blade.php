@@ -59,7 +59,7 @@
         </main>
 
         <footer class="text-center text-muted small py-3">
-            &copy; {{ date('Y') }} Sistem Informasi Pengajuan Cuti Karyawan
+            &copy; {{ date('Y') }} Ajukan Cutimu
         </footer>
     </div>
 

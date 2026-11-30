@@ -4,7 +4,7 @@
         <div class="sidebar-brand d-flex align-items-center justify-content-between">
             <a href="{{ route('dashboard') }}">
                 <span class="brand-icon"><i class="bi bi-calendar-check-fill"></i></span>
-                <span>Cuti<br>Karyawan</span>
+                <span>Ajukan Cutimu</span>
             </a>
             <button type="button" class="btn-close btn-close-white d-lg-none"
                     data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Tutup"></button>
@@ -99,7 +99,7 @@
         </ul>
 
         <div class="sidebar-footer">
-            Sistem Informasi Pengajuan Cuti Karyawan
+            Ajukan Cutimu
         </div>
     </div>
 </aside>
