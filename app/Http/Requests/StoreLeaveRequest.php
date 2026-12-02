@@ -3,23 +3,24 @@
 namespace App\Http\Requests;
 
 use App\Models\LeaveRequest;
+use Carbon\Carbon;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Validator;
 
 class StoreLeaveRequest extends FormRequest
 {
     /**
-     * Otorisasi sudah dijaga oleh middleware pada route.
+     * Batas lama cuti (hari kalender, inklusif) per satu pengajuan.
      */
+    public const MAX_DAYS = 5;
+
     public function authorize(): bool
     {
+        // Akses sudah dibatasi middleware (auth, employee, approved).
         return true;
     }
 
-    /**
-     * Aturan validasi.
-     */
     public function rules(): array
     {
         return [
@@ -30,46 +31,59 @@ class StoreLeaveRequest extends FormRequest
         ];
     }
 
-    /**
-     * Pesan error khusus.
-     */
     public function messages(): array
     {
         return [
             'leave_type.in' => 'Jenis cuti yang dipilih tidak valid.',
-            'start_date.date_format' => 'Format tanggal mulai tidak valid.',
-            'start_date.after_or_equal' => 'Tanggal mulai tidak boleh sebelum hari ini.',
-            'end_date.date_format' => 'Format tanggal selesai tidak valid.',
-            'end_date.after_or_equal' => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
-            'reason.min' => 'Alasan cuti minimal 10 karakter.',
-            'reason.max' => 'Alasan cuti maksimal 500 karakter.',
+            'start_date.after_or_equal' => 'Tanggal mulai cuti tidak boleh sebelum hari ini.',
+            'end_date.after_or_equal' => 'Tanggal selesai cuti tidak boleh sebelum tanggal mulai.',
         ];
     }
 
     /**
-     * Validasi tambahan: periode cuti tidak boleh bertabrakan dengan
-     * pengajuan lain milik karyawan yang sama (menunggu atau disetujui).
+     * Validasi lanjutan: dijalankan setelah aturan dasar lolos.
+     * Hanya berjalan jika kedua tanggal sudah valid.
      */
-    public function withValidator(Validator $validator): void
+    public function after(): array
     {
-        $validator->after(function (Validator $validator) {
-            // Lewati jika tanggal sudah bermasalah
-            if ($validator->errors()->hasAny(['start_date', 'end_date'])) {
-                return;
-            }
+        return [
+            function (Validator $validator) {
+                if ($validator->errors()->hasAny(['start_date', 'end_date'])) {
+                    return;
+                }
 
-            $overlap = LeaveRequest::where('user_id', $this->user()->id)
-                ->whereIn('status', [LeaveRequest::STATUS_PENDING, LeaveRequest::STATUS_APPROVED])
-                ->whereDate('start_date', '<=', $this->input('end_date'))
-                ->whereDate('end_date', '>=', $this->input('start_date'))
-                ->exists();
+                $start = Carbon::createFromFormat('Y-m-d', $this->input('start_date'))->startOfDay();
+                $end = Carbon::createFromFormat('Y-m-d', $this->input('end_date'))->startOfDay();
 
-            if ($overlap) {
-                $validator->errors()->add(
-                    'start_date',
-                    'Tanggal cuti bertabrakan dengan pengajuan Anda yang masih menunggu atau sudah disetujui.'
-                );
-            }
-        });
+                // 1. Lama cuti maksimal 5 hari per pengajuan (hari awal dan akhir dihitung)
+                $days = (int) abs($start->diffInDays($end)) + 1;
+
+                if ($days > self::MAX_DAYS) {
+                    $validator->errors()->add(
+                        'end_date',
+                        'Lama cuti maksimal ' . self::MAX_DAYS . ' hari per pengajuan. '
+                        . "Pengajuan Anda berdurasi {$days} hari."
+                    );
+
+                    return;
+                }
+
+                // 2. Periode tidak boleh bertabrakan dengan pengajuan lain
+                //    milik karyawan yang sama (pending atau approved)
+                $overlap = $this->user()
+                    ->leaveRequests()
+                    ->whereIn('status', ['pending', 'approved'])
+                    ->whereDate('start_date', '<=', $end->toDateString())
+                    ->whereDate('end_date', '>=', $start->toDateString())
+                    ->exists();
+
+                if ($overlap) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'Periode cuti bertabrakan dengan pengajuan lain yang masih menunggu atau sudah disetujui.'
+                    );
+                }
+            },
+        ];
     }
 }
